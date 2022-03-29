@@ -8,6 +8,17 @@ const Home: NextPage = () => {
       <Head>
         <title>Fox Install</title>
         <link rel="icon" href="/favicon.png" />
+
+        <meta
+          name="description"
+          content="We do your installations"
+        />
+        <meta
+          property="og:image"
+          content="/favicon.png"
+        />
+        <meta name="og:title" content="Fox Install"/>
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <main className="flex w-full flex-1 flex-col items-center justify-center px-20 text-center">
