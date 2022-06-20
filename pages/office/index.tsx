@@ -67,7 +67,7 @@ const Office: NextPage = ({jobs}:any) => {
 
 export default Office
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
   *[_type == "job"]{
     _id,
