@@ -1,6 +1,7 @@
 import type { NextPage } from 'next'
 import Head from 'next/head'
 import Image from 'next/image'
+import Footer from '../components/Footer'
 
 const Home: NextPage = () => {
   return (
@@ -22,7 +23,7 @@ const Home: NextPage = () => {
       </Head>
 
       <main className="flex w-full flex-1 flex-col items-center justify-center px-20 text-center">
-      <p className="mb-10 text-2xl">
+      <p className="mb-10 text-2xl text-gray-300">
           Welcome to
         </p>
         <div className='flex gap-5'>
@@ -31,19 +32,8 @@ const Home: NextPage = () => {
             <span className='text-orange'>Fox</span> Install{' '}
           </h1>
         </div>
-
       </main>
-
-      <footer className="flex h-24 w-full items-center justify-center border-t border-gray-900">
-        <a
-          className="flex items-center justify-center gap-2"
-          href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Powered by Fox Install LTD
-        </a>
-      </footer>
+      <Footer/>
     </div>
   )
 }
