@@ -1,45 +1,18 @@
 import type { NextPage } from 'next'
-import Head from 'next/head'
-import Card from '../../components/Card'
-import Header from '../../components/Header'
+import Card from '../../components/Office/CardOpenJob'
 import groq from 'groq'
 import client from '../../client'
-
+import Layout from '../../components/Office/Layout'
 
 const Office: NextPage = ({jobs}:any) => {
-
-
-  return (<>
-    <Header/>
-    
-      <Head>
-        <title>Office</title>
-        <link rel="icon" href="/favicon.png" />
-        <meta
-          name="description"
-          content="We do your installations"
-        />
-        <meta
-          property="og:image"
-          content="/favicon.png"
-        />
-        <meta name="og:title" content="Fox Install"/>
-        <meta name="twitter:card" content="summary_large_image" />
-      </Head>
-       
-      <main className='flex md:pt-16'>
-        <nav className='bg-gray-200 md:w-80 md:h-screen md:relative w-full fixed bottom-0'>
-          <ul className='text-cyan-900 flex md:flex-col content-center p-8 md:fixed'>
-           <li>Menu</li>
-           <li>Menu 1</li>
-           <li>Menu 2</li>
-          </ul>
-        </nav>
-        <section className='p-6 w-full'>
+  return (
+    <Layout>
+  
+        <>
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
-          <div className='flex md:flex-row flex-col py-6 gap-5'>
+          <div className='flex sm:flex-row flex-col py-6 gap-5'>
           {jobs.length > 0 && jobs.map(
-          ({_id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guysName = [], guysPhone = [] }) =>
+          ({_id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guysName = [], guysPhone = [], imageClient =[] }) =>
              (
               <Card 
               key={_id} 
@@ -52,24 +25,23 @@ const Office: NextPage = ({jobs}:any) => {
               guysAmount={guysAmount}
               dateStart={dateStart}
               guysName={guysName}
-
+              imageClient={imageClient}
               guysPhone={guysPhone}
           
               />
             )
         )}
           </div>
-        </section>
-      </main>
 
-    </>)
+    </>
+    </Layout>)
 }
 
 export default Office
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
-  *[_type == "job"]{
+  *[_type == "job" && status == "open"]{
     _id,
     title,
     address,
@@ -85,7 +57,7 @@ export async function getStaticProps() {
     "guysName": guys[]->name,
     "guysPhone": guys[]->phone,
     "guysImage": guys[]->profileImage,
-    "clientImage": client->image
+    "imageClient": client->image
   }
   `)
   return {
