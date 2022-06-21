@@ -23,12 +23,14 @@ const Home: NextPage = () => {
       </Head>
 
       <main className="flex w-full flex-1 flex-col items-center justify-center px-20 text-center">
-      <p className="mb-10 text-2xl text-gray-300">
+      <p className="py-4 sm:mb-10 sm:text-2xl text-gray-300">
           Welcome to
         </p>
-        <div className='flex gap-5'>
-          <Image src="/favicon.png" alt="Vercel Logo" width={72} height={72} />
-          <h1 className="text-6xl font-bold">
+        <div className='flex flex-col items-center sm:flex-row'>
+          <div className='w-32'>
+            <Image src="/favicon.png" alt="Vercel Logo" width={72} height={72} />
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-bold">
             <span className='text-orange'>Fox</span> Install{' '}
           </h1>
         </div>
