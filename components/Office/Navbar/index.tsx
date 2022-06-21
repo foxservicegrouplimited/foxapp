@@ -25,8 +25,8 @@ export default function Navbar(){
               </Link>
             </li>
             <li className='sm:pt-20'>
-              <Link href="/office/jobs/done">
-                <a className='bg-blue-600 text-white rounded px-4 py-2'>New Job</a>
+              <Link href="https://adminfox.sanity.studio/desk/job">
+                <a target="_blank" className='bg-blue-600 text-white rounded px-4 py-2'>New Job</a>
               </Link>
             </li>
           </ul>
