@@ -14,6 +14,7 @@ const Done: NextPage = ({jobs}:any) => {
           ({_id = '', dateStart = '',dateFinished='', title = '', address = '', postcode = '',guysAmount = 0, guysName = [], guysPhone = [], imageClient =[] }) =>
              (
               <Card 
+              id={_id}
               key={_id} 
               title={title} 
               postcode={postcode} 
