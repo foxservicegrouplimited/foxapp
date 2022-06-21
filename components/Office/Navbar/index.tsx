@@ -21,10 +21,10 @@ export default function Navbar(){
               </Link>
             </li>
             <li>
-              <Link href="#">
-                <a className={`${page === '#' && 'text-orange'} rounded px-4 flex flex-col items-center text-4xl`}>
+              <Link href="/office/jobs/now">
+                <a className={`${page === '/office/jobs/now' && 'text-orange'} rounded px-4 flex flex-col items-center text-4xl`}>
                   <GiDrill/>
-                  <span className='text-xs'>proguess</span>
+                  <span className='text-xs'>now</span>
                 </a>
               </Link>
             </li>
