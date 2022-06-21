@@ -5,12 +5,14 @@ import moment from 'moment';
 import client from '../../../client'
 
 import imageUrlBuilder from '@sanity/image-url'
+import { useRouter } from "next/router";
 
 function urlFor (source:any) {
     return imageUrlBuilder(client).image(source)
   }
   
 type CardProps = {
+    id:string,
     title: string,
     address: string,
     postcode: string,
@@ -26,7 +28,7 @@ type CardProps = {
 
   }
 
-export default function CardOpenJob({title,address,postcode,details, contactName, contactNumber, guysAmount, dateStart,guysName, guysPhone, imageClient}: CardProps){
+export default function CardOpenJob({title,address,postcode,details, contactName, contactNumber, guysAmount, dateStart,guysName, guysPhone, imageClient, id}: CardProps){
 
     const timeStart = moment(dateStart).format('LT')
     const date = moment(dateStart).format('DD/MM')
@@ -41,6 +43,13 @@ export default function CardOpenJob({title,address,postcode,details, contactName
 
     const colorStatus = "bg-emerald-500"
 
+    const router = useRouter()
+
+    const goToJob = (e:any) => {
+        e.preventDefault()
+        router.push(`https://adminfox.sanity.studio/desk/job;${id}`)
+    }
+
     return (
         <div className=" sm:w-80 w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-orange-100 text-gray-700">
             <div className={colorStatus}>
@@ -53,7 +62,7 @@ export default function CardOpenJob({title,address,postcode,details, contactName
                     </div>
                 </div>
             </div>
-            <div className={`px-2 pt-4 `}>
+            <div className={`px-2 pt-4 cursor-pointer`} onClick={goToJob}>
                 
                 <div className="flex gap-3">
                     <img className="w-24 h-24 rounded-lg" src={`${urlFor(imageClient)}`} alt="Sunset in the mountains"/>

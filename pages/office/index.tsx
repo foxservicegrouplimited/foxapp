@@ -16,6 +16,7 @@ const Office: NextPage = ({jobs}:any) => {
              (
               <Card 
               key={_id} 
+              id={_id}
               title={title} 
               postcode={postcode} 
               address={address} 
