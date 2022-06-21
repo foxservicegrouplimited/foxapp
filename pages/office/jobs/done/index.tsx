@@ -36,7 +36,7 @@ const Done: NextPage = ({jobs}:any) => {
 
 export default Done
 
-export async function getServerSideProps() {
+export async function getStaticProps() {
   const jobs = await client.fetch(groq`
   *[_type == "job" && status == "done"] | order(dateStart desc){
     _id,
@@ -57,6 +57,7 @@ export async function getServerSideProps() {
   return {
     props: {
       jobs
-    }
+    },
+    revalidate: 1,
   }
 }
