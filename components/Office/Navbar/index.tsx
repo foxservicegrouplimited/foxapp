@@ -1,22 +1,32 @@
 import Link from 'next/link'
+import { useRouter } from 'next/router';
 
 export default function Navbar(){
+
+  const router = useRouter()
+  const page = router.route
+
     return (
-        <nav className='bg-gray-200 md:w-80 md:relative w-full fixed bottom-0'>
-          <ul className='text-cyan-900 h-20 flex justify-evenly md:flex-col content-center p-8 md:fixed'>
+        <nav className='bg-gray-200 sm:w-80 md:relative w-full fixed bottom-0'>
+          <ul className='text-cyan-900 h-20 sm:h-60 sm:px-6 flex justify-evenly sm:flex-col sm:items-start sm:w-64 items-center sm:fixed'>
             <li>
               <Link href="/office/">
-                <a>Open</a>
+                <a className={`${page === '/office' && 'bg-orange text-white'} rounded px-4 py-2`}>Open</a>
               </Link>
             </li>
             <li>
-              <Link href="/office/jobs/progress">
-                <a>Proguess</a>
+              <Link href="#">
+                <a className={`${page === '#' && 'bg-orange text-white'} rounded px-4 py-2`}>Proguess</a>
               </Link>
             </li>
             <li>
               <Link href="/office/jobs/done">
-                <a>Done</a>
+                <a className={`${page === '/office/jobs/done' && 'bg-orange text-white'} rounded px-4 py-2`}>Done</a>
+              </Link>
+            </li>
+            <li className='sm:pt-20'>
+              <Link href="/office/jobs/done">
+                <a className='bg-blue-600 text-white rounded px-4 py-2'>New Job</a>
               </Link>
             </li>
           </ul>
