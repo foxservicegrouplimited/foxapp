@@ -11,8 +11,8 @@ const Office: NextPage = ({jobs}:any) => {
         <>
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
           <div className='flex sm:flex-row flex-col py-6 gap-5'>
-          {jobs.length > 0 && jobs.map(
-          ({ _id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
+            {jobs.length > 0 && jobs.map(
+            ({ _id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
              (
               <Card 
               key={_id} 
@@ -26,11 +26,7 @@ const Office: NextPage = ({jobs}:any) => {
               guysAmount={guysAmount}
               dateStart={dateStart}
               imageClient={imageClient}
-              guys={guys}
-          
-              />
-            )
-        )}
+              guys={guys}/>))}
           </div>
 
     </>
