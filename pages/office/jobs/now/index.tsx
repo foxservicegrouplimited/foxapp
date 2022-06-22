@@ -3,11 +3,23 @@ import Card from '../../../../components/Office/CardOpenJob'
 import groq from 'groq'
 import client from '../../../../client'
 import Layout from '../../../../components/Office/Layout'
-
+import moment from 'moment'
 const Done: NextPage = ({ jobs }:any) => {
 
-  console.log(jobs)
-    
+    function qual(source = ''){
+      const date = moment(source).format('DD-MM-YYYY')
+      const now = moment().format('DD-MM-YYYY')
+
+      if(date === now){
+        
+        return source
+      }else{
+        return
+      }
+      
+      
+    }
+
   return (
     <Layout>
         <>
@@ -17,7 +29,8 @@ const Done: NextPage = ({ jobs }:any) => {
           {jobs.length > 0 && jobs.map(
             ({ _id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
              (
-              dateStart === '2022-06-20T06:30:39.680Z' && 
+             
+              dateStart === `${qual(dateStart)}` && 
               <Card 
               key={_id} 
               id={_id}
