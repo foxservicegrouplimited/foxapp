@@ -47,7 +47,6 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     }
     const sendMessage = (phone:any) => {
 
-        console.log(phone)
         router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=${clientName}%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A${title}%0AAddress:%0A${address}%0A${postcode}%0A%0A${details}%0A%0AContact:%0A${contactName}%0A${contactNumber}`)
     }
 

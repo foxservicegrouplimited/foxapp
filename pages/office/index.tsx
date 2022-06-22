@@ -15,6 +15,7 @@ const Office: NextPage = ({jobs}:any) => {
             ({ _id = '', clientName = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
              (
               <Card 
+              clientName={clientName}
               key={_id} 
               id={_id}
               title={title} 
@@ -26,7 +27,6 @@ const Office: NextPage = ({jobs}:any) => {
               guysAmount={guysAmount}
               dateStart={dateStart}
               imageClient={imageClient}
-              clientName={ clientName}
               guys={guys}/>))}
           </div>
 

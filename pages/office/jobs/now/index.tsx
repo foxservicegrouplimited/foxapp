@@ -32,6 +32,7 @@ const Done: NextPage = ({ jobs }:any) => {
              
               dateStart === `${qual(dateStart)}` && 
               <Card 
+              clientName={'clientName'}
               key={_id} 
               id={_id}
               title={title} 
