@@ -12,7 +12,7 @@ const Office: NextPage = ({jobs}:any) => {
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
           <div className='flex sm:flex-row flex-col py-6 gap-5'>
             {jobs.length > 0 && jobs.map(
-            ({ _id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
+            ({ _id = '', clientName = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
              (
               <Card 
               key={_id} 
@@ -26,6 +26,7 @@ const Office: NextPage = ({jobs}:any) => {
               guysAmount={guysAmount}
               dateStart={dateStart}
               imageClient={imageClient}
+              clientName={ clientName}
               guys={guys}/>))}
           </div>
 
@@ -50,6 +51,7 @@ export async function getStaticProps() {
     guyType,
     status,
     "imageClient": client->image,
+    "clientName": client->name,
     "contactName": contact->name,
     "contactNumber": contact->phone,
     "guys": guys[]->{name,phone,profileImage}

@@ -21,6 +21,7 @@ type CardProps = {
     guysAmount: number,
     guys: string[],
     imageClient: string[],
+    clientName: string,
 
     contactName: string,
     contactNumber: string,
@@ -29,7 +30,7 @@ type CardProps = {
   }
 
   
-export default function CardOpenJob({title,address,postcode,details, contactName, contactNumber, guysAmount, dateStart, guys, imageClient, id}: CardProps){
+export default function CardOpenJob({title, clientName, address,postcode,details, contactName, contactNumber, guysAmount, dateStart, guys, imageClient, id}: CardProps){
 
     
     const timeStart = moment(dateStart).format('LT')
@@ -43,6 +44,11 @@ export default function CardOpenJob({title,address,postcode,details, contactName
     const goToJob = (e:any) => {
         e.preventDefault()
         router.push(`https://adminfox.sanity.studio/desk/job;${id}`)
+    }
+    const sendMessage = (phone:any) => {
+
+        console.log(phone)
+        router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=${clientName}%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A${title}%0AAddress:%0A${address}%0A${postcode}%0A%0A${details}%0A%0AContact:%0A${contactName}%0A${contactNumber}`)
     }
 
     return (
@@ -92,7 +98,7 @@ export default function CardOpenJob({title,address,postcode,details, contactName
                                 <p className="text-gray-500 text-xs">{phone}</p>
                             </div>
                         </div>
-                        <button className="bg-gray-200 text-white rounded-lg py-1 px-3 text-sm">
+                        <button className="bg-orange-500 text-white rounded-lg py-1 px-3 text-sm" onClick={() => sendMessage(phone)}>
                             Sent
                         </button>
                     </div>
