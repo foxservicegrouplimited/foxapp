@@ -12,7 +12,7 @@ const Office: NextPage = ({jobs}:any) => {
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
           <div className='flex sm:flex-row flex-col py-6 gap-5'>
           {jobs.length > 0 && jobs.map(
-          ({_id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guysName = [], guysPhone = [], imageClient =[] }) =>
+          ({ _id = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
              (
               <Card 
               key={_id} 
@@ -25,9 +25,8 @@ const Office: NextPage = ({jobs}:any) => {
               contactNumber={contactNumber}
               guysAmount={guysAmount}
               dateStart={dateStart}
-              guysName={guysName}
               imageClient={imageClient}
-              guysPhone={guysPhone}
+              guys={guys}
           
               />
             )
@@ -41,8 +40,9 @@ const Office: NextPage = ({jobs}:any) => {
 export default Office
 
 export async function getStaticProps() {
+  
   const jobs = await client.fetch(groq`
-  *[_type == "job" && status == "open"]{
+  *[_type == "job" && status == "open"] | order(publishedAt desc){
     _id,
     title,
     address,
@@ -53,12 +53,10 @@ export async function getStaticProps() {
     guysAmount,
     guyType,
     status,
+    "imageClient": client->image,
     "contactName": contact->name,
     "contactNumber": contact->phone,
-    "guysName": guys[]->name,
-    "guysPhone": guys[]->phone,
-    "guysImage": guys[]->profileImage,
-    "imageClient": client->image
+    "guys": guys[]->{name,phone,profileImage}
   }
   `)
   return {

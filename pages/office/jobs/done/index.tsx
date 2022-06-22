@@ -11,7 +11,7 @@ const Done: NextPage = ({jobs}:any) => {
           <p className='text-gray-500 text-xs'>DONE JOBS</p>
           <div className='flex sm:flex-row flex-wrap py-6 gap-5'>
           {jobs.length > 0 && jobs.map(
-          ({_id = '', dateStart = '',dateFinished='', title = '', address = '', postcode = '',guysAmount = 0, guysName = [], guysPhone = [], imageClient =[] }) =>
+          ({_id = '', dateStart = '',dateFinished='', title = '', address = '', postcode = '',guysAmount = 0, guys = [], imageClient =[] }) =>
              (
               <Card 
               id={_id}
@@ -21,9 +21,8 @@ const Done: NextPage = ({jobs}:any) => {
               address={address}
               guysAmount={guysAmount}
               dateStart={dateStart}
-              guysName={guysName}
               imageClient={imageClient}
-              guysPhone={guysPhone}
+              guys={guys}
               dateFinished={dateFinished}
           
               />
@@ -49,10 +48,8 @@ export async function getStaticProps() {
     guysAmount,
     guyType,
     status,
-    "guysName": guys[]->name,
-    "guysPhone": guys[]->phone,
-    "guysImage": guys[]->profileImage,
-    "imageClient": client->image
+    "imageClient": client->image,
+    "guys": guys[]->{name,phone,profileImage}
   }
   `)
   return {
