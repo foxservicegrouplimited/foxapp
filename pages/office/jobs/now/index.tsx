@@ -56,7 +56,7 @@ const Done: NextPage = ({ jobs }:any) => {
 
 export default Done
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
   *[_type == "job" && status == "open"] | order(publishedAt desc){
     _id,
