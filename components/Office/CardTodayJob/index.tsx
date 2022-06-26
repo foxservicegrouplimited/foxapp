@@ -132,7 +132,7 @@ export default function CardTodayJob({title, dateFinished, address,postcode,deta
             <div className={`px-2 pt-4 `}>
                 
                 <div className="flex gap-3">
-                    <img className="w-24 h-24 rounded-lg cursor-pointer" onClick={goToJob} src={``} alt="Client Image"/>
+                    <img className="w-24 h-24 rounded-lg cursor-pointer" onClick={goToJob} src={`${imageClient? urlFor(imageClient): 'nothing'}`} alt="Client Image"/>
                     <div className="md:w-44 w-full">
                         <h1 className="font-bold text-xl mb-2">{title}</h1>
                         <p className=" text-base">{address}</p>

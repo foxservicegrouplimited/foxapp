@@ -51,7 +51,8 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
             <div className={`px-2 pt-4 cursor-pointer`} onClick={goToJob}>
                 
                 <div className="flex gap-3">
-                    <img className="w-24 h-24 rounded-lg" src={`${!imageClient? urlFor(imageClient): 'nothing'}`} alt="Sunset in the mountains"/>
+                    <img className="w-24 h-24 rounded-lg" src={`${imageClient? urlFor(imageClient): 'nothing'}`} alt="Sunset in the mountains"/>
+                                                          
                     <div className="md:w-44 w-full">
                         <h1 className="font-bold text-xl mb-2">{title}</h1>
                         <p className=" text-base">{address}</p>

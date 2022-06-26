@@ -65,7 +65,7 @@ export default function CardOpenJob({title, clientName, address,postcode,details
             <div className={`px-2 pt-4 cursor-pointer`} onClick={goToJob}>
                 
                 <div className="flex gap-3">
-                    <img className="w-24 h-24 rounded-lg" src={`${!imageClient? urlFor(imageClient): 'nothing'}`} alt="Client Image"/>
+                    <img className="w-24 h-24 rounded-lg" src={`${imageClient? urlFor(imageClient): 'nothing'}`} alt="Client Image"/>
                     <div className="md:w-44 w-full">
                         <h1 className="font-bold text-xl mb-2">{title}</h1>
                         <p className=" text-base">{address}</p>
