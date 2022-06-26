@@ -2,7 +2,7 @@ import { FaClock } from "react-icons/fa"
 
 import moment from 'moment';
 
-import client from '../../../client'
+import client from '../../../lib/client'
 
 import imageUrlBuilder from '@sanity/image-url'
 import { useRouter } from "next/router";
@@ -51,7 +51,7 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
             <div className={`px-2 pt-4 cursor-pointer`} onClick={goToJob}>
                 
                 <div className="flex gap-3">
-                    <img className="w-24 h-24 rounded-lg" src={`${urlFor(imageClient)}`} alt="Sunset in the mountains"/>
+                    <img className="w-24 h-24 rounded-lg" src={`${!imageClient? urlFor(imageClient): 'nothing'}`} alt="Sunset in the mountains"/>
                     <div className="md:w-44 w-full">
                         <h1 className="font-bold text-xl mb-2">{title}</h1>
                         <p className=" text-base">{address}</p>

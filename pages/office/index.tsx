@@ -1,7 +1,7 @@
 import type { NextPage } from 'next'
 import Card from '../../components/Office/CardOpenJob'
 import groq from 'groq'
-import client from '../../client'
+import client from '../../lib/client'
 import Layout from '../../components/Office/Layout'
 
 const Office: NextPage = ({jobs}:any) => {
@@ -36,7 +36,7 @@ const Office: NextPage = ({jobs}:any) => {
 
 export default Office
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   
   const jobs = await client.fetch(groq`
   *[_type == "job" && status == "open"] | order(publishedAt desc){
@@ -60,7 +60,6 @@ export async function getStaticProps() {
   return {
     props: {
       jobs
-    },
-    revalidate: 1,
+    }
   }
 }

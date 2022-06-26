@@ -1,7 +1,7 @@
 import type { NextPage } from 'next'
 import Card from '../../../../components/Office/CardDoneJob'
 import groq from 'groq'
-import client from '../../../../client'
+import client from '../../../../lib/client'
 import Layout from '../../../../components/Office/Layout'
 
 const Done: NextPage = ({jobs}:any) => {
@@ -36,7 +36,7 @@ const Done: NextPage = ({jobs}:any) => {
 
 export default Done
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
   *[_type == "job" && status == "done"] | order(dateStart desc){
     _id,
@@ -55,7 +55,6 @@ export async function getStaticProps() {
   return {
     props: {
       jobs
-    },
-    revalidate: 1,
+    }
   }
 }

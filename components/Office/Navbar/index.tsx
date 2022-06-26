@@ -21,7 +21,7 @@ export default function Navbar(){
               </Link>
             </li>
             <li>
-              <Link href="/office/jobs/now">
+              <Link href="/office/jobs/today">
                 <a className={`${page === '/office/jobs/now' && 'text-orange'} rounded px-4 flex flex-col items-center text-4xl`}>
                   <GiDrill/>
                   <span className='text-xs'>now</span>
