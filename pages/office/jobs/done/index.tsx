@@ -6,17 +6,23 @@ import Layout from '../../../../components/Office/Layout'
 import moment from 'moment'
 
 const Done: NextPage = ({jobs}:any) => {
-
+  const firstDay = moment().startOf('week').add(1, 'days');
   function qual(start = '',day = ' '){
+    
     const date = moment(start).format('dddd')
-    const now = day
 
-    if(date === now){
+   if(moment(start)>=firstDay){
+    if(date === day){
       return start
     }else{
       return
     }
+    
+   }
+
   }
+
+  console.log(firstDay)
   return (
     <Layout>
       

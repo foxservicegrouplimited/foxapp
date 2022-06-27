@@ -37,7 +37,7 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
     
     const remaining = total - Math.floor(total);
     const minutes = 60 * remaining;
-    console.log("Minutes : " + Math.round(minutes) + "\tHours : " + Math.floor(total));
+
 
     const router = useRouter()
     const goToJob = (e:any) => {
