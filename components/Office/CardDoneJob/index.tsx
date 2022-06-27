@@ -30,7 +30,7 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
     }
 
     return (
-        <div className="w-full h-full rounded-lg overflow-hidden shadow-xl text-gray-700">
+        <div className="w-full h-full rounded overflow-hidden shadow-xl text-gray-700">
             <div className={`cursor-pointer`} onClick={goToJob}>
                 
                     <div className="flex justify-between">
