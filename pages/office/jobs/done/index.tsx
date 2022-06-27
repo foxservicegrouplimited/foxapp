@@ -184,7 +184,7 @@ export default Done
 
 export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
-  *[_type == "job" && dateTime(dateStart) > dateTime(now()) - 60*60*24*7] | order(dateStart desc){
+  *[_type == "job" status == "done" && dateTime(dateStart) > dateTime(now()) - 60*60*24*7] | order(dateStart desc){
     _id,
     title,
     address,

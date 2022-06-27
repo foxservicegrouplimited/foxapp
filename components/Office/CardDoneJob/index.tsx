@@ -44,16 +44,18 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
                                 </div>
                                 
                             </div>  
-                            <div className="flex flex-row justify-end items-center">
-                                <div className="bg-orange-200 flex w-8 h-6 mx-2 rounded-3xl items-center content-center justify-center">
-                                    <span className="self-center text-orange-500 text-sm font-bold">{guysAmount}</span>
-                                </div>
+                            <div className="flex flex-row justify-end ">
+                                <div className="flex sm:w-48 w-full overflow-auto justify-end items-center">
+                                    <div className="bg-orange-200 flex w-8 h-6 mx-2 rounded-3xl items-center content-center justify-center">
+                                        <span className="self-center text-orange-500 text-sm font-bold">{guysAmount}</span>
+                                    </div>
                                 {guys.length > 0 && guys.map(({ name, profileImage}: any)=>
-                                (<div key={name} className="">
-                                    <img className="w-10 h-10 rounded-full border border-orange-500" 
+                                (
+                                    <img key={name} className="w-10 h-10 rounded-full border border-orange-500" 
                                     src={`${profileImage? urlFor(profileImage):'/noProfileImage.png'}`} 
                                     alt="Guys image"/>
-                                </div>))}
+                                ))}
+                                </div>
                                 
                             </div> 
                             
