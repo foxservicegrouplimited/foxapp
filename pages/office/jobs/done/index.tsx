@@ -19,6 +19,7 @@ const Done: NextPage = ({jobs}:any) => {
   }
   return (
     <Layout>
+      
         <>
           <p className='text-gray-500 text-xs'>DONE JOBS</p>
           <div className='py-4'>
@@ -38,9 +39,10 @@ const Done: NextPage = ({jobs}:any) => {
                   imageClient={imageClient}
                   guys={guys}
                   dateFinished={dateFinished}
-                  />
+                  /> 
                 )
               )}
+              
             </div>
           </div>
           <div className='py-4'>
@@ -184,7 +186,7 @@ export default Done
 
 export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
-  *[_type == "job" status == "done" && dateTime(dateStart) > dateTime(now()) - 60*60*24*7] | order(dateStart desc){
+  *[_type == "job" && status == "done" && dateTime(dateStart) > dateTime(now()) - 60*60*24*7] | order(dateStart desc){
     _id,
     title,
     address,

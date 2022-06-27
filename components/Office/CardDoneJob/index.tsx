@@ -4,6 +4,7 @@ import client from '../../../lib/client'
 import imageUrlBuilder from '@sanity/image-url'
 import { useRouter } from "next/router";
 
+
 function urlFor (source:any) { return imageUrlBuilder(client).image(source)}
   
 type CardProps = {
@@ -22,6 +23,21 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
 
     const timeStart = moment(dateStart).format('HH:mm')
     const timeFinished = moment(dateFinished).format('HH:mm')
+
+    function roundDown(floating: number) {
+        var rounded = Math.round(floating * 100) / 100;
+        return rounded;
+    }
+    
+    const start = new Date(dateStart).getTime() / (1000 * 3600);
+    const end = new Date(dateFinished).getTime() / (1000 * 3600)
+    
+    
+    let total = roundDown(end - start);
+    
+    const remaining = total - Math.floor(total);
+    const minutes = 60 * remaining;
+    console.log("Minutes : " + Math.round(minutes) + "\tHours : " + Math.floor(total));
 
     const router = useRouter()
     const goToJob = (e:any) => {
@@ -70,9 +86,10 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
                                         <p className="font-light text-xs">Finished</p>
                                         <p className="text-sm font-semibold">{timeFinished.toLowerCase()}</p>
                                     </div>
-                                    <div className="">
+                                    <div className="flex flex-col bg-orange-200 rounded p-1 justify-center items-center">
                                         <p className="font-light text-xs">Total</p>
-                                        <p className="text-sm font-semibold">8h</p>
+                                        <p className="text-sm font-semibold text-orange-700 flex items-center text-center">
+                                            {Math.floor(total)} <span className="text-xs pr-1">{Math.round(minutes) >= 1 && ':30'}</span><span className="text-xs"><FaClock/></span></p>
                                     </div>
                                 </div> 
                     </div>
