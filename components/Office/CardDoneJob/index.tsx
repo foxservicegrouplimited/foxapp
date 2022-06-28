@@ -17,13 +17,18 @@ type CardProps = {
     imageClient: string[],
     dateStart: string,
     dateFinished: string,
+    normalRate: string,
   }
 
-export default function CardDoneJob({title,address,postcode, guysAmount, dateStart,dateFinished, guys, imageClient, id}: CardProps){
+export default function CardDoneJob({title,address,postcode, normalRate, guysAmount, dateStart,dateFinished, guys, imageClient, id}: CardProps){
 
     const timeStart = moment(dateStart).format('HH:mm')
     const timeFinished = moment(dateFinished).format('HH:mm')
+    const dateFormated = moment(dateStart).format('DD/MM')
 
+    const saturdayRate = 18.75
+
+    
     function roundDown(floating: number) {
         var rounded = Math.round(floating * 100) / 100;
         return rounded;
@@ -37,6 +42,30 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
     
     const remaining = total - Math.floor(total);
     const minutes = 60 * remaining;
+
+    function getAmountToClient(){
+        const day = moment(dateStart).format('dddd')
+        const totalHour = Math.floor(total)
+        const min = Math.round(minutes)
+        const minute = 0.5
+
+        const now = new Date(dateFinished)
+
+        //Normal rate
+        if(min > 1 && min <=59){
+            const amount = ((totalHour + minute) * Number(saturdayRate))* guysAmount
+            return {dateFormated,timeStart,timeFinished,title,guysAmount, amount}
+        }else{
+            const amount = (totalHour * Number(normalRate))*guysAmount
+            return {dateFormated,timeStart,timeFinished,title,guysAmount, amount}
+        }
+        
+        
+    }
+    
+   // console.log("valor",getAmountToClient())
+    
+
 
 
     const router = useRouter()
@@ -89,7 +118,7 @@ export default function CardDoneJob({title,address,postcode, guysAmount, dateSta
                                     <div className="flex flex-col bg-orange-200 rounded p-1 justify-center items-center">
                                         <p className="font-light text-xs">Total</p>
                                         <p className="text-sm font-semibold text-orange-700 flex items-center text-center">
-                                            {Math.floor(total)} <span className="text-xs pr-1">{Math.round(minutes) >= 1 && ':30'}</span><span className="text-xs"><FaClock/></span></p>
+                                            {Math.floor(total)} <span className="text-xs pr-1">{Math.round(minutes) > 1 && ':30'}</span><span className="text-xs"><FaClock/></span></p>
                                     </div>
                                 </div> 
                     </div>
