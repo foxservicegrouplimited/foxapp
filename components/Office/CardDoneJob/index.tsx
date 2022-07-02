@@ -76,10 +76,10 @@ export default function CardDoneJob({title,address,postcode, normalRate, guysAmo
 
     return (
         <div className="w-full h-full rounded overflow-hidden shadow-xl text-gray-700">
-            <div className={`cursor-pointer`} onClick={goToJob}>
+            <div >
                 
                     <div className="flex justify-between">
-                        <img className="w-32" src={`${imageClient? urlFor(imageClient): 'nothing'}`} alt="Sunset in the mountains"/>
+                        <img className="w-32 cursor-pointer" onClick={goToJob} src={`${imageClient? urlFor(imageClient): 'nothing'}`} alt="Sunset in the mountains"/>
 
                          <div className="flex flex-col justify-around w-full px-3">
                             <div className="flex">                                
