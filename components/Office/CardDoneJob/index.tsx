@@ -89,7 +89,8 @@ export default function CardDoneJob({title,address,postcode, normalRate, guysAmo
                                 </div>
                                 
                             </div>  
-                            <div className="flex flex-row justify-end ">
+                            <div className="flex flex-row justify-between ">
+                                <span className="font-thin text-xl">{dateFormated}</span>
                                 <div className="flex sm:w-48 w-full overflow-auto justify-end items-center">
                                     <div className="bg-orange-200 flex w-8 h-6 mx-2 rounded-3xl items-center content-center justify-center">
                                         <span className="self-center text-orange-500 text-sm font-bold">{guysAmount}</span>
