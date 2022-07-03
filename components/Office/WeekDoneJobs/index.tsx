@@ -9,7 +9,7 @@ type Props = {
 
   
 export default function WeekDoneJobs({jobs, dayWeek, seeWeek}: Props){
-    const firstDayOfWeek = moment().startOf('week').add(1, 'days');
+    const firstDayOfWeek = moment().startOf('week')
     const firstDayOfLastWeek = moment().startOf('week').add(-6, 'days');
     const lastDayOfLastWeek = moment().startOf('week').add(1, 'days');
     
@@ -21,18 +21,14 @@ export default function WeekDoneJobs({jobs, dayWeek, seeWeek}: Props){
             if(moment(start) >= firstDayOfLastWeek && moment(start) <=lastDayOfLastWeek){
                 if(date === day){
                     return start
-                }else{
-                    return
                 }
             }
         }
 
         if(seeWeek === 'This Week'){
-            if(moment(start)>=firstDayOfWeek){
+            if(moment(start)>firstDayOfWeek){
                 if(date === day){
                     return start
-                }else{
-                    return
                 }
             }
         }
