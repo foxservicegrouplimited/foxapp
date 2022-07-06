@@ -9,7 +9,7 @@ type Props = {
 
   
 export default function WeekDoneJobs({jobs, dayWeek, seeWeek}: Props){
-    const firstDayOfWeek = moment().startOf('week')
+    const firstDayOfWeek = moment().startOf('week').add(1, 'days');
     const firstDayOfLastWeek = moment().startOf('week').add(-6, 'days');
     const lastDayOfLastWeek = moment().startOf('week').add(1, 'days');
     
