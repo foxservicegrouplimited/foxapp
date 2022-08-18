@@ -69,6 +69,26 @@ export default function Invoice({jobs}:any){
 
         const end = Number(moment(dateFinished).format("HH"))
 
+        if(moment(dateFinished).format('dddd') === 'Sunday'){
+           
+            return (totalHour * guysAmount) * (2 * rate)
+        }
+
+        if(moment(dateFinished).format('dddd') === 'Saturday'){
+
+            if(end > saturdayRateFrom){
+
+                const timeAfter = getTotalHours(moment(dateFinished).set('hour', saturdayRateFrom).set('minutes', 0),dateFinished);
+                const normalHours = totalHour - timeAfter
+    
+                const totalAmount = (normalHours * rate) + (timeAfter * (rate*1.5))
+                
+                return totalAmount * guysAmount
+            }
+
+            return (totalHour * guysAmount) * (1.5 * rate)
+        }
+        
         if(end > saturdayRateFrom && end < sundayRateFrom){
 
             const timeAfter = getTotalHours(moment(dateFinished).set('hour', saturdayRateFrom).set('minutes', 0),dateFinished);
@@ -124,12 +144,13 @@ export default function Invoice({jobs}:any){
                     >
                         <option value=''>All Client</option>
                         {[...clientOptions].map(([id, name]) => (
-                        <option value={id}>{id}</option>
+                        <option key={id} value={id}>{id}</option>
                         ))}
                     </select>
                 </div>
             </header>
-
+            
+            {filteredClients().length >= 1 ?
             <table className="table-auto w-full">
                 <thead>
                     <tr className="text-xl">
@@ -157,7 +178,7 @@ export default function Invoice({jobs}:any){
             ))}
                     
                 </tbody>
-            </table>
+            </table> :''}
              
         </div>
     </Layout>

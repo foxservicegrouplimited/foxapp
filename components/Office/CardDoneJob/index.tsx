@@ -96,10 +96,12 @@ export default function CardDoneJob({title,address,postcode, normalRate, guysAmo
                                         <span className="self-center text-orange-500 text-sm font-bold">{guysAmount}</span>
                                     </div>
                                 {guys.length > 0 && guys.map(({ name, profileImage}: any)=>
-                                (
+                                (   <>
+                                    <p>{name}</p>
                                     <img key={name} className="w-10 h-10 rounded-full border border-orange-500" 
                                     src={`${profileImage? urlFor(profileImage):'/noProfileImage.png'}`} 
                                     alt="Guys image"/>
+                                    </>
                                 ))}
                                 </div>
                                 
