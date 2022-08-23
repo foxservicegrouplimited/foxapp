@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router';
-import { AiFillFolderOpen } from "react-icons/ai"
+import { AiFillFolderOpen, AiOutlineFileSearch } from "react-icons/ai"
 import { GiDrill } from "react-icons/gi"
 import { MdOutlineDoneOutline } from "react-icons/md"
+
 
 export default function Navbar(){
 
@@ -33,6 +34,14 @@ export default function Navbar(){
                 <a className={`${page === '/office/jobs/done' && 'text-orange'} rounded px-4 flex flex-col items-center text-4xl`}>
                   <MdOutlineDoneOutline/>
                   <span className='text-xs'>done</span>
+                </a>
+              </Link>
+            </li>
+            <li>
+              <Link href="/office/jobs/done/old">
+                <a className={`${page === '/office/jobs/done/old' && 'text-orange'} rounded px-4 flex flex-col items-center text-4xl`}>
+                  <AiOutlineFileSearch/>
+                  <span className='text-xs'>Old</span>
                 </a>
               </Link>
             </li>
