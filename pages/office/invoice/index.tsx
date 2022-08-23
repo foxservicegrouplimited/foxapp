@@ -26,8 +26,10 @@ export default function Invoice({jobs}:any){
 
     const filteredClients = () => {
         if (!selectedClient) { return newArray; }
-        return newArray.filter((client:any) => String(client.clientName) === selectedClient);
+        let reverse = newArray.filter((client:any) => String(client.clientName) === selectedClient);
+        return reverse.reverse()
     };
+
 
     function getTotalHours(start: any, end: any){
 

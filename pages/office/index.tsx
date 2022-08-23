@@ -10,7 +10,7 @@ const Office: NextPage = ({jobs}:any) => {
   
         <>
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
-          <div className='flex sm:flex-row sm:max-w-6xl py-6 gap-5'>
+          <div className='flex flex-wrap sm:max-w-6xl py-6 gap-5'>
             {jobs.length > 0 && jobs.map(
             ({ _id = '', clientName = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
              (
