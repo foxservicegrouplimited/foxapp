@@ -54,7 +54,6 @@ export default function WeekDoneJobs({jobs, dayWeek, seeWeek, fromDate, toDate}:
                   id={_id}
                   key={_id} 
                   title={title} 
-                  supervisor={supervisor}
                   postcode={postcode} 
                   address={address}
                   guysAmount={guysAmount}
