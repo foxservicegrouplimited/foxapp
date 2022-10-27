@@ -3,7 +3,7 @@ import moment from 'moment';
 import client from '../../../lib/client'
 import imageUrlBuilder from '@sanity/image-url'
 import { useRouter } from "next/router";
-
+import Tooltip from "@material-ui/core/Tooltip";
 
 function urlFor (source:any) { return imageUrlBuilder(client).image(source)}
   
@@ -99,9 +99,18 @@ export default function CardDoneJob({title, address, postcode, normalRate, guysA
                                     </div>
                                 {guys.length > 0 && guys.map(({ name, profileImage}: any)=>
                                 (   <>
-                                    <img key={name} className="w-10 h-10 rounded-full border border-orange-500" 
-                                    src={`${profileImage? urlFor(profileImage):'/noProfileImage.png'}`} 
-                                    alt="Guys image"/>
+                                        <Tooltip
+                                            title={name}
+                                            placement="top"
+                                        >
+                                            <img 
+                                            key={name} 
+                                            className="w-10 h-10 rounded-full border border-orange-500" 
+                                            src={`${profileImage? 
+                                            urlFor(profileImage):'/noProfileImage.png'}`} 
+                                            alt={name}/>
+                                        </Tooltip>
+                                   
                                     </>
                                 ))}
                                 </div>
