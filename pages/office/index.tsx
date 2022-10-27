@@ -12,7 +12,7 @@ const Office: NextPage = ({jobs}:any) => {
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
           <div className='flex flex-wrap sm:max-w-6xl py-6 gap-5'>
             {jobs.length > 0 && jobs.map(
-            ({ _id = '', clientName = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[] }) =>
+            ({ _id = '', clientName = '', dateStart = '', title = '', address = '', postcode = '', details = '', contactName = '', contactNumber='',guysAmount = 0, guys=[], imageClient =[], workers = [] }) =>
              (
               <Card 
               clientName={clientName}
@@ -27,6 +27,7 @@ const Office: NextPage = ({jobs}:any) => {
               guysAmount={guysAmount}
               dateStart={dateStart}
               imageClient={imageClient}
+              workers={workers}
               guys={guys}/>))}
           </div>
 
@@ -54,7 +55,8 @@ export async function getServerSideProps() {
     "clientName": client->name,
     "contactName": contact->name,
     "contactNumber": contact->phone,
-    "guys": guys[]->{name,phone,profileImage}
+    "guys": guys[]->{name,phone,profileImage},
+    "workers": guys[]->{name,phone}
   }
   `)
   return {

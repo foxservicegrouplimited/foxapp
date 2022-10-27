@@ -9,6 +9,7 @@ function urlFor (source:any) { return imageUrlBuilder(client).image(source)}
   
 type CardProps = {
     id:string,
+    supervisor: boolean,
     title: string,
     address: string,
     postcode: string,
@@ -20,7 +21,7 @@ type CardProps = {
     normalRate: string,
   }
 
-export default function CardDoneJob({title,address,postcode, normalRate, guysAmount, dateStart,dateFinished, guys, imageClient, id}: CardProps){
+export default function CardDoneJob({title, address, supervisor, postcode, normalRate, guysAmount, dateStart,dateFinished, guys, imageClient, id}: CardProps){
 
     const timeStart = moment(dateStart).format('HH:mm')
     const timeFinished = moment(dateFinished).format('HH:mm')

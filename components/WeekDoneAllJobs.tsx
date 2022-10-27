@@ -47,12 +47,14 @@ export default function WeekDoneJobs({jobs, dayWeek, seeWeek, fromDate, toDate}:
             <p className='text-gray-400 text-xl font-normal border-b-2'>{dayWeek}</p>
             <div className='flex sm:flex-row flex-wrap py-2 gap-4'>
             {jobs.length > 0 && jobs.map(
-            ({_id = '', normalRate = '', dateStart = '',dateFinished='', title = '', address = '', postcode = '',guysAmount = 0, guys = [], imageClient =[] }) =>
+            ({_id = '', supervisor, normalRate = '', dateStart = '',dateFinished='', title = '', address = '', postcode = '',guysAmount = 0, guys = [], imageClient =[] }) =>
               (dateStart === `${getDatesToShow(dateStart,`${dayWeek}`)}` &&
+                    
                   <CardDoneJob 
                   id={_id}
                   key={_id} 
                   title={title} 
+                  supervisor={supervisor}
                   postcode={postcode} 
                   address={address}
                   guysAmount={guysAmount}

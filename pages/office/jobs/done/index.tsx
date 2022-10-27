@@ -7,8 +7,8 @@ import moment from 'moment'
 import { useState } from 'react'
 
 const Done: NextPage = ({jobs}:any) => {
-  const [week, setWeek] = useState('This Week')
 
+  const [week, setWeek] = useState('This Week')
   return (
     <Layout>
       
@@ -38,6 +38,7 @@ export async function getServerSideProps() {
   const jobs = await client.fetch(groq`
   *[_type == "job" && status == "done" && dateTime(dateStart) > dateTime(now()) - 60*60*24*15] | order(dateStart desc){
     _id,
+    supervisor,
     title,
     address,
     postcode,

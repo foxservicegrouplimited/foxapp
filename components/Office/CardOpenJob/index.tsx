@@ -42,7 +42,8 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     const router = useRouter()
    
     var names = workers.map(function(item) {
-        return "%0A"+item['name']+"%20"+"0"+item['phone'];
+        //corrigir
+        return "%0A"+item['name'as any]+"%20"+"0"+item['phone'as any];
       });
 
     const goToJob = (e:any) => {
