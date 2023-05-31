@@ -42,18 +42,27 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     const router = useRouter()
    
     var names = workers.map(function(item) {
-        //corrigir
         return "%0A"+item['name'as any]+"%20"+"0"+item['phone'as any];
       });
+
+    var alertDetails = () => {
+
+        if(details){
+            return `‼️%20${details}%20‼️`
+        } else {
+            return ''
+        }
+        
+    }
+    
 
     const goToJob = (e:any) => {
         e.preventDefault()
         router.push(`https://adminfox.sanity.studio/desk/job;${id}`)
     }
     const sendMessage = (phone:any) => {
-
         
-        router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=🄵🄾🅇%20🦊%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A🏢%20${title}%0A${address}%0A${postcode}%0A%0A‼️%20${details}%20‼️%0A%0AContact:%0A${contactName}%0A${contactNumber}%0A%0A${guysAmount}x%20Guys${names}`)
+        router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=🄵🄾🅇%20🦊%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A🏢%20${title}%0A${address}%0A${postcode}%0A%0A${alertDetails()}%0A%0AContact:%0A${contactName}%0A${contactNumber}%0A%0A${guysAmount}x%20Guys${names}`)
     }
 
     return (
