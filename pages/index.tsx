@@ -8,9 +8,6 @@ import Footer from '../components/Footer'
 const Home: NextPage = () => {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center py-2 bg-black text-white">
-      <Link href="/">
-        <a className='cursor-pointer fixed top-4 right-4 text-2xl text-orange'><FaBars/></a>
-      </Link>
       <Head>
         <title>Fox Install LTD</title>
         <link rel="icon" href="/favicon.png" />
@@ -33,7 +30,7 @@ const Home: NextPage = () => {
         </p>
         <div className='flex flex-col items-center sm:flex-row'>
           <div className='w-32'>
-            <Image src="/favicon.png" alt="Vercel Logo" width={72} height={72} />
+            <Image src="/favicon.png" alt="Vercel Logo" width={82} height={72} />
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold">
             <span className='text-orange'>Fox</span> Install{' '}

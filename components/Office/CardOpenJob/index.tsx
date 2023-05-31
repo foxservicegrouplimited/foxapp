@@ -1,7 +1,7 @@
 import { FaClock } from "react-icons/fa"
 
 import moment from 'moment';
-
+import 'moment-timezone';
 import client from '../../../lib/client'
 
 import imageUrlBuilder from '@sanity/image-url'
@@ -33,7 +33,7 @@ type CardProps = {
 export default function CardOpenJob({title, clientName, address,postcode,details, contactName, contactNumber, guysAmount, dateStart, guys, imageClient, workers, id}: CardProps){
 
     
-    const timeStart = moment(dateStart).format('LT')
+    const timeStart = moment(dateStart).tz("Europe/London").format('LT')
     const date = moment(dateStart).format('DD/MM')
     const day =  moment(dateStart).format('dddd')
     
@@ -52,6 +52,7 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     }
     const sendMessage = (phone:any) => {
 
+        
         router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=${clientName}%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A${title}%0AAddress:%0A${address}%0A${postcode}%0A%0A${details}%0A%0AContact:%0A${contactName}%0A${contactNumber}%0A%0A${guysAmount}x%20Guys${names}`)
     }
 
