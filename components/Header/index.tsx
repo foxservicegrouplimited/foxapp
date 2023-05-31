@@ -11,7 +11,7 @@ export default function Header(){
                         <Image src="/favicon.png" alt="Vercel Logo" width={72} height={72} />
                     </div>
                     <h1 className="text-4xl font-bold">
-                        <span className='text-orange'>Office</span>
+                        <span className='text-amber-700'>Office</span>
                     </h1>
                 </div>
                 <div>
