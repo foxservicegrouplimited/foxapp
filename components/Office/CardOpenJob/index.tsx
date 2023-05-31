@@ -53,7 +53,7 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     const sendMessage = (phone:any) => {
 
         
-        router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=${clientName}%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A${title}%0AAddress:%0A${address}%0A${postcode}%0A%0A${details}%0A%0AContact:%0A${contactName}%0A${contactNumber}%0A%0A${guysAmount}x%20Guys${names}`)
+        router.push(`https://api.whatsapp.com/send?phone=44${phone}&text=🄵🄾🅇%20🦊%0ADetails%20for%20${day}%20${date}%0AStart%20time%20${timeStart}%0A%0A🏢%20${title}%0A${address}%0A${postcode}%0A%0A‼️%20${details}%20‼️%0A%0AContact:%0A${contactName}%0A${contactNumber}%0A%0A${guysAmount}x%20Guys${names}`)
     }
 
     return (
