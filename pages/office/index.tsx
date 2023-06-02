@@ -40,7 +40,7 @@ export default Office
 export async function getServerSideProps() {
   
   const jobs = await client.fetch(groq`
-  *[_type == "job" && status == "open"] | order(publishedAt desc){
+  *[_type == "job" && status == "open"] | order(dateStart asc){
     _id,
     title,
     address,

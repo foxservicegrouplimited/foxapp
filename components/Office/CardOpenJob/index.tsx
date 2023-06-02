@@ -1,5 +1,4 @@
 import { FaClock } from "react-icons/fa"
-
 import moment from 'moment';
 import 'moment-timezone';
 import client from '../../../lib/client'
@@ -54,14 +53,12 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     }
     
     const changeStatus = (time: any) => {
-        console.log(time)
         if(time != moment().format('DD/MM')){
             console.log('e diferente')
             return "bg-blue-500"
         }else{
             return "bg-emerald-500"
         } 
-
     }
 
     const goToJob = (e:any) => {
