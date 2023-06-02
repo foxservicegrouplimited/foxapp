@@ -36,8 +36,6 @@ export default function CardOpenJob({title, clientName, address,postcode,details
     const timeStart = moment(dateStart).tz("Europe/London").format('LT')
     const date = moment(dateStart).format('DD/MM')
     const day =  moment(dateStart).format('dddd')
-    
-    const colorStatus = "bg-emerald-500"
 
     const router = useRouter()
    
@@ -55,6 +53,16 @@ export default function CardOpenJob({title, clientName, address,postcode,details
         
     }
     
+    const changeStatus = (time: any) => {
+        console.log(time)
+        if(time != moment().format('DD/MM')){
+            console.log('e diferente')
+            return "bg-blue-500"
+        }else{
+            return "bg-emerald-500"
+        } 
+
+    }
 
     const goToJob = (e:any) => {
         e.preventDefault()
@@ -67,7 +75,7 @@ export default function CardOpenJob({title, clientName, address,postcode,details
 
     return (
         <div className=" sm:w-80 w-full h-full rounded-2xl overflow-hidden shadow-2xl bg-orange-100 text-gray-700">
-            <div className={colorStatus}>
+            <div className={`${changeStatus(date)}`}>
                 <div className="flex justify-between px-2 py-1 items-center text-white font-semibold">
                     <p>{day}</p>
                     <p className="font-normal">{date}</p>
