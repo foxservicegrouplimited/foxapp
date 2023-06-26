@@ -98,7 +98,7 @@ export default function CardDoneJob({title, address, postcode, normalRate, guysA
                                         <span className="self-center text-orange-500 text-sm font-bold">{guysAmount}</span>
                                     </div>
                                 {guys.length > 0 && guys.map(({ name, profileImage}: any)=>
-                                (   <>
+                                (   <div key={name + 1}>
                                         <Tooltip
                                             title={name}
                                             placement="top"
@@ -111,7 +111,7 @@ export default function CardDoneJob({title, address, postcode, normalRate, guysA
                                             alt={name}/>
                                         </Tooltip>
                                    
-                                    </>
+                                    </div>
                                 ))}
                                 </div>
                                 

@@ -7,7 +7,6 @@ import Layout from '../../components/Office/Layout'
 const Office: NextPage = ({jobs}:any) => {
   return (
     <Layout>
-  
         <>
           <p className='text-gray-500 text-xs'>OPEN JOBS</p>
           <div className='flex flex-wrap sm:max-w-6xl py-6 gap-5'>
