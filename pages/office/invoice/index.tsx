@@ -1,209 +1,196 @@
 import groq from "groq";
-import moment from "moment";
-import DatePicker from "react-datepicker"
-import "react-datepicker/dist/react-datepicker.css";
-import { useState } from "react";
 import Layout from "../../../components/Office/Layout";
 import client from "../../../lib/client";
+import { Job } from "../../../types/job";
+import moment from "moment";
+import { useState } from "react";
+import { Clipboard, ClipboardCheck } from "lucide-react";
 
 
-export default function Invoice({jobs}:any){
-    const [selectedClient, setSelectedClient] = useState<string>('null');
+interface Jobs{
+    jobs: Job[]
+}
 
-    const [fromDate, setFromDate] = useState(new Date());
-    const [toDate, setToDate] = useState(new Date());
+export default function Invoice({jobs}: Jobs){
+   
+    const [copied, setCopied] = useState(false);
 
-    const from = moment(fromDate)
-    const to = moment(toDate)
+  function handleCopyClick() {
+    const tableData = jobs.map((job) => {
+      return `${formatDate(job.dateStart)}\t${formatTime(job.dateStart)}\t${formatTime(job.dateFinished)}\t${job.title}\t${calculateHours(job.dateStart, job.dateFinished)}\t${job.guysAmount}\t${calculatePrice(job.dateStart, job.dateFinished, Number(job.guysAmount))}`;
+    });
+    const tableText = tableData.join('\n');
 
-    const newArray = jobs.filter((job:any) => {
-        return moment(job.dateStart) >= from && moment(job.dateStart) <= to}
-    )
+    // Copiar para a área de transferência
+    navigator.clipboard.writeText(tableText)
+      .then(() => {
+        setCopied(true);
+      })
+      .catch((error) => {
+        console.error('Erro ao copiar para a área de transferência:', error);
+      });
+  }
 
-    const clientOptions: any = new Map([
-        ...newArray.map((client:any) => [client.clientName])
-    ]);
-
-    const filteredClients = () => {
-        if (!selectedClient) { return newArray; }
-        let reverse = newArray.filter((client:any) => String(client.clientName) === selectedClient);
-        return reverse.reverse()
-    };
-
-
-    function getTotalHours(start: any, end: any){
-
-        
-        function roundDown(floating: number) {
-            var rounded = Math.round(floating * 100) / 100;
-            return rounded;
-        }
-
-        start = new Date(start).getTime() / (1000 * 3600);
-        end = new Date(end).getTime() / (1000 * 3600)
-
-        let total = roundDown(end - start);
-
-        const remaining = total - Math.floor(total);
-        const minutes = 60 * remaining;
-
-
-        if(Math.round(minutes) > 1){
-            return total
-        }
-
-        return Math.floor(total)
-
-    }
-
-    function numberTest(n:any) {
-        var result = (n - Math.floor(n)) !== 0; 
-        
-        if (result)
-            return Math.floor(n)+':30';
-        else
-            return Math.floor(n);
-    }
-
-    function getTotalAmount(dateStart:string, dateFinished:string, guysAmount=0, rate =0, saturdayRateFrom= 0, sundayRateFrom=0, sundayTo=0){
-
-        const totalHour = getTotalHours(dateStart, dateFinished)
-
-        const end = Number(moment(dateFinished).format("HH"))
-
-        if(moment(dateFinished).format('dddd') === 'Sunday'){
-           
-            return (totalHour * guysAmount) * (2 * rate)
-        }
-
-        if(moment(dateFinished).format('dddd') === 'Saturday'){
-
-            if(end > saturdayRateFrom){
-
-                const timeAfter = getTotalHours(moment(dateFinished).set('hour', saturdayRateFrom).set('minutes', 0),dateFinished);
-                const normalHours = totalHour - timeAfter
     
-                const totalAmount = (normalHours * rate) + (timeAfter * (rate*1.5))
-                
-                return totalAmount * guysAmount
+
+      function formatTime(timeString: string): string {
+
+        const time = moment(timeString);
+
+        const formattedTime = time.format('HH:mm');
+        return formattedTime;
+      }
+
+      function formatDate(dateString: string): string {
+        const date = moment(dateString).format('DD/MM');
+        return date;
+      }
+
+      function formatPrice(price:number) {
+        const formattedPrice = `£${price.toFixed(2)}`;
+        return formattedPrice;
+      }
+
+      function calculateHours(dateStart:string, dateFinished:string) {
+        const start = moment(dateStart);
+        const end = moment(dateFinished);
+        const duration = moment.duration(end.diff(start));
+        const hours = duration.asHours();
+        return hours;
+      }
+
+      function calculatePrice(dateStart: string, dateFinished: string, guysAmount: number) {
+        const start = moment(dateStart);
+        const end = moment(dateFinished);
+        let totalPrice = 0;
+        let currentMoment = moment(start);
+      
+        while (currentMoment.isBefore(end)) {
+          const hour = currentMoment.hour();
+          const isWeekend = currentMoment.day() === 0 || currentMoment.day() === 6;
+      
+          if (isWeekend) {
+            if (currentMoment.day() === 0) { // Domingo
+              totalPrice += 25;
+            } else if (currentMoment.day() === 6) { // Sábado
+              if (currentMoment.isBetween(moment(currentMoment).set('hour', 7), moment(currentMoment).set('hour', 17), 'hour')) {
+                totalPrice += 18.75;
+              } else {
+                totalPrice += 25;
+              }
             }
-
-            return (totalHour * guysAmount) * (1.5 * rate)
+          } else {
+            if (hour >= 6 && hour < 8) {
+              totalPrice += 18.75;
+            } else if (hour >= 8 && hour < 17) {
+              totalPrice += 12.5;
+            } else if (hour >= 17 && hour < 20) {
+              totalPrice += 18.75;
+            } else {
+              totalPrice += 25;
+            }
+          }
+      
+          currentMoment.add(1, 'hours');
         }
-        
-        if(end > saturdayRateFrom && end < sundayRateFrom){
-
-            const timeAfter = getTotalHours(moment(dateFinished).set('hour', saturdayRateFrom).set('minutes', 0),dateFinished);
-            const normalHours = totalHour - timeAfter
-
-            const totalAmount = (normalHours * rate) + (timeAfter * (rate*1.5))
-
-            return totalAmount * guysAmount
-        } else if(end > sundayRateFrom){
-
-            const timeAfter = getTotalHours(moment(dateFinished).set('hour', saturdayRateFrom).set('minutes', 0),dateFinished);
-            const timeAfterSunday = getTotalHours(moment(dateFinished).set('hour', sundayRateFrom).set('minutes', 0),dateFinished);
-            const normalHours = totalHour - timeAfter
-
-            const totalAmount = (normalHours * rate) + ((timeAfter- timeAfterSunday) * (rate*1.5)) + (timeAfterSunday * (rate*2))
-
-            return totalAmount * guysAmount
-            
-        } else{
-            return (totalHour*guysAmount)*rate
-        }
-    }
-  
+      
+        const priceFormatted = formatPrice(totalPrice * guysAmount);
+        return priceFormatted;
+      }
+         
     return(
     <Layout>
-
+        <>
+        
         <div>
-            <header className="flex flex-col gap-5 mb-4">
-                <div>
-                    <p className="text-xl py-2">Select Date</p>
-                    <div className="sm:flex gap-2 ">
-                        <p>From</p>
-                        <DatePicker 
-                        className="border-2 text-center rounded"
-                        selected={fromDate} 
-                        onChange={(date:Date) => setFromDate(date)} 
-                        dateFormat="d/M/Y"/>
+        <table className="min-w-full divide-y divide-gray-200">
+      <thead>
+        <tr>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Date
+          </th>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            From
+          </th>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            To
+          </th>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Job Details
+          </th>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Hours
+          </th>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Workers
+          </th>
+          <th scope="col" className="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Total
+          </th>
+        </tr>
+      </thead>
+      <tbody className="bg-white divide-y divide-gray-200">
+        {/* Table rows will be dynamically generated */}
 
-                        <p>To</p>
-                        <DatePicker 
-                        className="border-2 text-center rounded"
-                        selected={toDate} 
-                        onChange={(date:Date) => setToDate(date)}
-                        dateFormat="d/M/Y"/>
-                    </div>
-                </div>
-
-                <div>
-                    <p className="text-xl py-2">Select Client</p>
-                    <select
-                        className="border-2 text-center rounded"
-                        onChange={({ target }) => setSelectedClient(target.value)}
-                    >
-                        <option value=''>All Client</option>
-                        {[...clientOptions].map(([id, name]) => (
-                        <option key={id} value={id}>{id}</option>
-                        ))}
-                    </select>
-                </div>
-            </header>
-            
-            {filteredClients().length >= 1 ?
-            <table className="table-auto w-full">
-                <thead>
-                    <tr className="text-xl">
-                        <th>Date</th>
-                        <th>From</th>
-                        <th>To</th>
-                        <th>Job Details</th>
-                        <th>Hours</th>
-                        <th>Workers</th>
-                        <th>Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {filteredClients().map(({_id ='', title='', dateStart='', dateFinished = '',guysAmount = 0, rate = 0, saturdayRateFrom= 0, sundayRateFrom=0, sundayTo=0})=>(
+        {jobs.map((job)=>(
+            <tr>
+            <td className="px-6 py-4 whitespace-nowrap">{formatDate(job.dateStart)}</td>
+            <td className="px-6 py-4 whitespace-nowrap">{formatTime(job.dateStart)}</td>
+            <td className="px-6 py-4 whitespace-nowrap">{formatTime(job.dateFinished)}</td>
+            <td className="px-6 py-4 whitespace-nowrap">{job.title}</td>
+            <td className="px-6 py-4 whitespace-nowrap">{calculateHours(job.dateStart,job.dateFinished)}</td>
+            <td className="px-6 py-4 whitespace-nowrap">{job.guysAmount}</td>
+            <td className="px-6 py-4 whitespace-nowrap">{calculatePrice(job.dateStart,job.dateFinished,Number(job.guysAmount))}</td>
+          </tr>
                 
-                <tr key={_id} className="text-center">
-                    <td>{moment(dateStart).format("DD/MM")}</td>
-                    <td>{moment(dateStart).format("HH:mm")}</td>
-                    <td>{moment(dateFinished).format("HH:mm")}</td>
-                    <td>{title}</td>
-                    <td>{numberTest(getTotalHours(dateStart, dateFinished))}</td>
-                    <td>{guysAmount}</td>
-                    <td>£ {getTotalAmount(dateStart,dateFinished,guysAmount,rate,saturdayRateFrom, sundayRateFrom, sundayTo)}</td>
-                </tr>
             ))}
-                    
-                </tbody>
-            </table> :''}
-             
+      </tbody>
+    </table>
         </div>
+
+    
+
+    <button
+        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 my-2 rounded"
+        onClick={handleCopyClick}
+      >
+        {copied ? <ClipboardCheck/>: <Clipboard/>}
+      </button>
+        </>
     </Layout>
 )}
 
 export async function getServerSideProps() {
-    const jobs = await client.fetch(groq`
-    *[_type == "job" && status == "done"] | order(dateStart desc){
-      _id,
-      title,
-      dateStart,
-      dateFinished,
-      guysAmount,
-      "clientName": client->name,
-      "rate": client->rate,
-      "saturdayRateFrom": client->saturdayRateFrom,
-      "sundayRateFrom": client->sundayRateFrom,
-      "sundayTo": client->sundayRateTo,
-    }
-    `)
+    const today = moment();
+    const lastWeekStart = moment(today).subtract(1, 'weeks').startOf('isoWeek').add(0, 'days');
+    const lastWeekEnd = moment(lastWeekStart).add(7, 'days');
+    
+    const jobsQuery = groq`
+      *[_type == "job" && status == "done" && dateTime(dateStart) >= dateTime($lastWeekStart) && dateTime(dateStart) <= dateTime($lastWeekEnd)] | order(dateStart asc) {
+        _id,
+        title,
+        dateStart,
+        dateFinished,
+        guysAmount,
+        "clientName": client->name,
+        "rate": client->rate,
+        "saturdayRateFrom": client->saturdayRateFrom,
+        "sundayRateFrom": client->sundayRateFrom,
+        "sundayTo": client->sundayRateTo
+      }
+    `;
+  
+    const jobsParams = {
+      lastWeekStart: lastWeekStart.toISOString(),
+      lastWeekEnd: lastWeekEnd.toISOString()
+    };
+  
+    const jobs = await client.fetch(jobsQuery, jobsParams);
+  
     return {
       props: {
-        jobs
-      }
-    }
+        jobs,
+      },
+    };
   }
+  
