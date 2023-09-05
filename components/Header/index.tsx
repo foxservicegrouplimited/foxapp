@@ -16,10 +16,10 @@ export default function Header(){
                 </div>
                 <div>
                     <Link href="https://adminfox.sanity.studio/desk/job">
-                        <a target="_blank" className='bg-blue-600 text-white text-2xl font-bold rounded py-2 px-4 flex items-center'>
+                        <p className='bg-blue-600 text-white text-2xl font-bold rounded py-2 px-4 flex items-center'>
                             <IoMdAdd/>
                             <span className='text-xs'>Job</span>
-                        </a>
+                        </p>
                     </Link>
                 </div>
             </div>
