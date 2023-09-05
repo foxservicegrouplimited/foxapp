@@ -67,13 +67,9 @@ export default function CardDoneJob({title, address, postcode, normalRate, guysA
     
    // console.log("valor",getAmountToClient())
     
-
-
-
-    const router = useRouter()
     const goToJob = (e:any) => {
         e.preventDefault()
-        router.push(`https://adminfox.sanity.studio/desk/job;${id}`)
+        window.open(`https://adminfox.sanity.studio/desk/job;${id}`, '_blank')
     }
 
     return (

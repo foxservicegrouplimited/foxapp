@@ -112,7 +112,7 @@ export default function CardTodayJob({title, dateFinished, address,postcode,deta
 
     const goToJob = (e:any) => {
         e.preventDefault()
-        router.push(`https://adminfox.sanity.studio/desk/job;${id}`)
+        window.open(`https://adminfox.sanity.studio/desk/job;${id}`, '_blank')
     }
 
     function closeModal() { setIsOpen(false) }

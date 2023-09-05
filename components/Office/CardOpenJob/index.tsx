@@ -63,7 +63,7 @@ export default function CardOpenJob({title, clientName, address,postcode,details
 
     const goToJob = (e:any) => {
         e.preventDefault()
-        router.push(`https://adminfox.sanity.studio/desk/job;${id}`)
+        window.open(`https://adminfox.sanity.studio/desk/job;${id}`, '_blank')
     }
     const sendMessage = (phone:any) => {
         
