@@ -10,3 +10,9 @@ export interface Job {
   sundayRateFrom: string;
   sundayTo: string;
 }
+
+export interface Worker {
+  name: string;
+  phone?: string;
+  profileImage?: any;
+}

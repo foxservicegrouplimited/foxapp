@@ -5,12 +5,24 @@ import client from '../../../../lib/client'
 import Layout from '../../../../components/Office/Layout'
 import { useEffect, useState } from 'react'
 import imageUrlBuilder from '@sanity/image-url'
+import { Worker } from '../../../../types/job'
+
+interface TableRow {
+  date: string;
+  from: string;
+  to: string;
+  jobDetails: string;
+  totalHours: string;
+  workersAmount: number;
+  amountTotal: string;
+}
 
 const Done: NextPage = ({ jobs }:any) => {
   const [week, setWeek] = useState('This Week')
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
   const [showGuys, setShowGuys] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState('');
 
   useEffect(() => {
     handleWeekChange(week);
@@ -48,15 +60,77 @@ const Done: NextPage = ({ jobs }:any) => {
     setShowGuys(!showGuys)
   }
 
+  const copyWeekData = async () => {
+    try {
+      // Preparar os dados para copiar no formato de tabela
+      const tableData = filteredJobs.map((job: any) => {
+        const start = new Date(job.dateStart).getTime() / (1000 * 3600);
+        const end = new Date(job.dateFinished).getTime() / (1000 * 3600);
+        const totalHours = Math.round((end - start) * 100) / 100;
+        
+        // Calcular o valor total baseado na taxa
+        const saturdayRate = 18.75;
+        const remaining = totalHours - Math.floor(totalHours);
+        const minutes = 60 * remaining;
+        
+        let amountTotal;
+        if (minutes > 1 && minutes <= 59) {
+          amountTotal = ((Math.floor(totalHours) + 0.5) * saturdayRate) * job.guysAmount;
+        } else {
+          amountTotal = (Math.floor(totalHours) * Number(job.normalRate)) * job.guysAmount;
+        }
+        
+        return {
+          date: new Date(job.dateStart).toLocaleDateString('pt-BR'),
+          from: new Date(job.dateStart).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          to: new Date(job.dateFinished).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          jobDetails: `${job.title} - ${job.address}, ${job.postcode}`,
+          totalHours: totalHours.toFixed(2),
+          workersAmount: job.guysAmount,
+          amountTotal: amountTotal.toFixed(2)
+        };
+      });
+
+      // Formatar os dados como tabela
+      const tableHeader = 'Date\tFrom\tTo\tJob Details\tTotal Hours\tWorkers amount\tAmount Total';
+      const tableRows = tableData.map((row: TableRow) => 
+        `${row.date}\t${row.from}\t${row.to}\t${row.jobDetails}\t${row.totalHours}\t${row.workersAmount}\t${row.amountTotal}`
+      ).join('\n');
+      
+      const formattedData = `${tableHeader}\n${tableRows}`;
+
+      // Copiar para a área de transferência
+      await navigator.clipboard.writeText(formattedData);
+      
+      setCopyFeedback('✅ Tabela copiada com sucesso!');
+      setTimeout(() => setCopyFeedback(''), 3000);
+    } catch (error) {
+      console.error('Erro ao copiar dados:', error);
+      setCopyFeedback('❌ Erro ao copiar dados');
+      setTimeout(() => setCopyFeedback(''), 3000);
+    }
+  };
+
   return (
     <Layout>
       
         <>
-          <header className='flex justify-between'>
+          <header className='flex justify-between items-center'>
             <p className='text-gray-500 text-sm'>JOBS DONE {week === 'This Week'?week.toUpperCase():week.toUpperCase()}</p>
-            <a className='cursor-pointer text-orange-500' onClick={() => setWeek(`${week === 'This Week'?'Last Week':'This Week'}`)}>
-               {week === 'This Week'?'see jobs last week →':'← back'}
-            </a>
+            <div className='flex items-center gap-4'>
+              <button
+                onClick={copyWeekData}
+                className='px-4 py-2 bg-orange-500 text-white rounded-md hover:bg-orange-600 transition-colors duration-200 text-sm font-medium'
+              >
+                📊 Copiar Tabela da Semana
+              </button>
+              {copyFeedback && (
+                <span className='text-sm text-gray-600'>{copyFeedback}</span>
+              )}
+              <a className='cursor-pointer text-orange-500' onClick={() => setWeek(`${week === 'This Week'?'Last Week':'This Week'}`)}>
+                 {week === 'This Week'?'see jobs last week →':'← back'}
+              </a>
+            </div>
           </header>
           <div 
           className='boder rounded-md p-2 bg-slate-100 sm:max-w-md cursor-pointer'
